@@ -37,8 +37,7 @@
 (package-refresh-contents)
 
 ;; Review changes in packages before installing them.
-(when (>= (string-to-number emacs-version) 31)
-  (setopt package-review-policy t))
+(setopt package-review-policy t)
 
 ;; use-package default options.
 (setopt
@@ -81,8 +80,7 @@
 (column-number-mode)
 
 ;; Integration with system's dock.
-(when (>= (string-to-number emacs-version) 31)
-  system-taskbar-mode)
+(system-taskbar-mode)
 
 ;; Use the current buffer name as the frame tittle.
 (setq frame-title-format "%b")
@@ -170,21 +168,7 @@
 (add-hook 'afer-save-hook
           #'executable-make-buffer-file-executable-if-script-p)
 
-;; Enable saving last opened files history.
-(recentf-mode 1)
-(setopt recentf-max-menu-items 50)
-(when (>= (string-to-number emacs-version) 31)
-  (setopt recentf-show-messages nil))
-(keymap-global-set
- (my-key "r") #'recentf-open-files)
 
-;; Save last 5 open files history every 5 minutes.
-(if (>= (string-to-number emacs-version) 31)
-    (progn
-      (setopt recentf-autosave-interval 300)
-      ;; Don't show messages when saving the files history.
-      (setopt recentf-show-messages nil))
-  (run-at-time nil (* 5 60) #'recentf-save-list))
 
 (put 'upcase-region 'disabled nil)
 (put 'downcase-region 'disabled nil)
@@ -194,21 +178,32 @@
 
 ;; Add details to some of the completions.
 (setq completions-detailed t)
+;; Save last 5 open files history every 5 minutes.
+(setopt recentf-autosave-interval 300)
 
 ;; Select the completion buffer on the second TAB press.
 (setopt completion-auto-select 'second-tab)
+;; Don't show messages when saving the files history.
+(setopt recentf-show-messages nil)
 
 ;; Use '<UP>' and '<DOWN>' arrow keys to move point between completion
 ;; candidates, leaving '<RIGHT>' and '<LEFT>' arrows to move point in the
 ;; minibuffer.
-(when (>= (string-to-number emacs-version) 31)
-  (setopt minibuffer-visible-completions 'up-down))
+(setopt minibuffer-visible-completions 'up-down)
 
 ;; Enable in-buffer completion.
 (global-completion-preview-mode)
 
 ;; Default end of line at column 79.
 (setq-default fill-column 79)
+;; Enable saving last opened files history.
+(recentf-mode 1)
+(setopt recentf-max-menu-items 50)
+(setopt recentf-show-messages nil)
+(keymap-global-set
+ (my-key "r") #'recentf-open-files)
+;;; Additional keybindings.
+(keymap-global-set (my-key "q") #'unfill-paragraph)
 
 ;; Rebind M-/ to hippie expand
 ;; https://www.masteringemacs.org/article/text-expansion-hippie-expand
@@ -254,21 +249,6 @@
 (defun my-kill-buffer-name
  (interactive) (kill-new (file-name-nondirectory buffer-file-name)))
 (keymap-global-set (my-key "w") #'my-kill-buffer-name)
-
-(if (>= (string-to-number emacs-version) 31)
-    (keymap-global-set (my-key "q") #'unfill-paragraph)
-  ;; Joins all the lines of a paragraph in one.
-  (defun my-unfill-paragraph (&optional region)
-    "Take a multi-line paragraph and make it into a single line of text.
-
-If REGION is non-nil, apply the function to all the paragraphs in it."
-    (interactive (progn (barf-if-buffer-read-only) '(t)))
-    (let ((fill-column (point-max))
-          ;; This would override `fill-column' if it's an integer.
-          (emacs-lisp-docstring-fill-column t))
-      (fill-paragraph nil region)))
-  (keymap-global-set
-   (my-key "q") #'my-unfill-paragraph))
 
 ;; Opens the directory with Emacs init file.
 (defun my-find-init-directory ()
@@ -363,17 +343,6 @@ Call `my-base64-decode-string-into-buffer' to do the job."
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; Additional packages
-
-;; I don't use the following packages in Windows.
-(when (not (equal system-type 'windows-nt))
-  ;; Enable tree-sitter automatically for all the languages.
-  (when (< (string-to-number emacs-version) 31)
-    (use-package treesit-auto
-      :custom
-      (treesit-auto-install 'prompt)
-      :config
-      (treesit-auto-add-to-auto-mode-alist 'all)
-      (global-treesit-auto-mode))))
 
 ;; Packages I only use in Linux.
 (when (equal system-type 'gnu/linux)
