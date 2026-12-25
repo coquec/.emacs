@@ -194,6 +194,8 @@
 ;; minibuffer.
 (setopt minibuffer-visible-completions 'up-down)
 
+;; Enable all the treesit-enabled modes.
+(setopt treesit-enabled-modes t)
 ;; Enable in-buffer completion.
 (global-completion-preview-mode)
 
