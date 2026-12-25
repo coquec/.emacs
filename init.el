@@ -98,10 +98,11 @@
 (setopt display-line-numbers-width-start 1)
 (global-display-line-numbers-mode)
 
-;; Highlight the current line number using the colours from lazy-highlight.  I
-;; don't use `set-face-attribute' with :inherit because the font size of the
-;; line number doesn't change when zomming-in/out.
 (defun my-set-current-line-colour ()
+  "Highlight the current line number using the colours from lazy-highlight.
+
+I don't use `set-face-attribute' with :inherit because the font size of
+the line number doesn't change when zomming-in/out."
   (set-face-foreground 'line-number-current-line
                        (face-foreground 'lazy-highlight))
   (set-face-background 'line-number-current-line
@@ -257,9 +258,9 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; My own functions.
 
-;; Copy the name of the current buffer to the kill-ring.
-(defun my-kill-buffer-name
- (interactive) (kill-new (file-name-nondirectory buffer-file-name)))
+(defun my-kill-buffer-name ()
+    "Copy the name of the current buffer to the `kill-ring'."
+    (interactive) (kill-new (file-name-nondirectory buffer-file-name)))
 (keymap-global-set (my-key "w") #'my-kill-buffer-name)
 
 ;; Opens the directory with Emacs init file.
@@ -333,7 +334,7 @@ Leave the mark and the point enclosing the inserted text in that buffer."
 (defun my-base64-decode-point-into-buffer (arg)
   "Decode in a temp buffer the Base64 or Base64url string at point.
 
-It uses 'utf-8 encoding by default.  With an argument, it uses 'raw-text
+Use \='utf-8 encoding by default.  If ARG is non-nil, use \='raw-text
 encoding instead.
 
 Call `my-base64-decode-string-into-buffer' to do the job."
@@ -418,6 +419,15 @@ Call `my-base64-decode-string-into-buffer' to do the job."
   (bind-key (my-key "(") #'paredit-wrap-sexp)
   (bind-key (my-key "[") #'paredit-wrap-square)
   (bind-key (my-key "{") #'paredit-wrap-curly))
+
+(use-package flycheck
+  :ensure t
+  :hook ((after-init . global-flycheck-mode)
+         ;; Show diagnostics inline, next to the code (Error Lens style)
+         (after-init . global-flycheck-annotate-mode))
+  :config
+  ;; Report Eglot's LSP diagnostics through Flycheck
+  (global-flycheck-eglot-mode 1))
 
 ;; Macrostep.  Review elisp macros dynamically.
 (use-package macrostep
@@ -595,3 +605,6 @@ format ready to be pasted in an email."
 (let ((local-init-file (concat user-emacs-directory "local/local.el")))
   (if (file-readable-p local-init-file)
       (load-file local-init-file)))
+
+(provide 'init)
+;;; init.el ends here
