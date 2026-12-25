@@ -12,7 +12,7 @@
 :appendix-caption: Apéndice
 :figure-caption: Figura
 
-=== Salida y trabajo con varios archivos en distintos _buffers_
+== Salida y trabajo con varios archivos en distintos _buffers_
 
 [cols="20,80"]
 |===
@@ -78,7 +78,7 @@ a| Salir de Emacs.  Si Emacs pregunta si queremos guardar algún archivo, podemo
 
 |===
 
-=== Ventanas
+== Ventanas
 
 [cols="20,80"]
 |===
@@ -100,7 +100,7 @@ a| Salir de Emacs.  Si Emacs pregunta si queremos guardar algún archivo, podemo
 
 |===
 
-=== Ayuda
+== Ayuda
 
 [cols="20,80"]
 |===
@@ -136,7 +136,7 @@ a| Salir de Emacs.  Si Emacs pregunta si queremos guardar algún archivo, podemo
 
 |===
 
-=== Movimiento del cursor
+== Movimiento del cursor
 
 [cols="20,80"]
 |===
@@ -294,7 +294,7 @@ a| Salir de Emacs.  Si Emacs pregunta si queremos guardar algún archivo, podemo
 
 |===
 
-=== Deshacer
+== Deshacer
 
 [cols="20,80"]
 |===
@@ -309,7 +309,7 @@ a| Salir de Emacs.  Si Emacs pregunta si queremos guardar algún archivo, podemo
 
 |===
 
-=== Seleccionar texto (marcar)
+== Seleccionar texto (marcar)
 
 Todas las órdenes para marcar amplían la región actual si está activa.  También
 admiten argumentos numéricos, e incluso negativos para cambiar la dirección del
@@ -357,7 +357,7 @@ marcar las palabras anteriores a la posición del cursor.
 
 |===
 
-=== Copiar, cortar y pegar
+== Copiar, cortar y pegar
 
 [cols="20,80"]
 |===
@@ -388,7 +388,7 @@ marcar las palabras anteriores a la posición del cursor.
 
 |===
 
-=== Repeticiones
+== Repeticiones
 
 [cols="20,80"]
 |===
@@ -427,7 +427,7 @@ marcar las palabras anteriores a la posición del cursor.
 
 |===
 
-=== Buscar y sustituir
+== Buscar y sustituir
 
 [cols="20,80"]
 |===
@@ -526,7 +526,7 @@ Otras opciones disponibles:
 
 |===
 
-==== Pulsaciones durante las búsquedas
+=== Pulsaciones durante las búsquedas
 
 [cols="20,80"]
 |===
@@ -608,7 +608,7 @@ Otras opciones disponibles:
 
 |===
 
-==== Modo _occur_
+=== Modo _occur_
 
 Al ejecutar una búsqueda con _occur_, se abre una ventana con todas las líneas
 que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
@@ -673,7 +673,7 @@ que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
 
 |===
 
-=== Indentación (_fill_)
+== Indentación (_fill_)
 
 [cols="20,80"]
 |===
@@ -737,7 +737,7 @@ que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
 
 |===
 
-=== Macros
+== Macros
 
 [cols="20,80"]
 |===
@@ -757,7 +757,7 @@ que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
 
 |===
 
-=== Registros
+== Registros
 
 [cols="20,80"]
 |===
@@ -820,7 +820,7 @@ que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
 
 |===
 
-=== Marcadores (bookmarks)
+== Marcadores (bookmarks)
 
 [cols="20,80"]
 |===
@@ -864,7 +864,7 @@ que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
 
 |===
 
-=== Rectángulos
+== Rectángulos
 
 [cols="20,80"]
 |===
@@ -911,7 +911,7 @@ que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
 
 |===
 
-=== Trasposición
+== Trasposición
 
 [cols="20,80"]
 |===
@@ -938,7 +938,7 @@ que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
 
 |===
 
-=== Edición de código
+== Edición de código
 
 [cols="20,80"]
 |===
@@ -956,7 +956,7 @@ que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
 
 |===
 
-=== Emacs Lisp
+== Emacs Lisp
 
 [cols="20,80"]
 |===
@@ -982,7 +982,7 @@ que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
 
 |===
 
-=== Varios
+== Varios
 
 [cols="20,80"]
 |===
@@ -1030,7 +1030,7 @@ que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
 
 |===
 
-=== lido-mode
+== lido-mode
 
 [cols="20,80"]
 |===
@@ -1042,7 +1042,7 @@ que se encuentren.  Dentro de ella, se pueden usar los siguientes atajos:
 |===
 
 [[edebug-mode]]
-=== edebug-mode
+== edebug-mode
 
 [cols="20,80"]
 |===
