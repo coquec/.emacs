@@ -144,14 +144,6 @@
 (add-hook 'kill-emacs-hook
           #'(lambda () (delete-file custom-file)))
 
-;; Enable repeat-mode.
-;; https://www.gnu.org/software/emacs/manual/html_node/emacs/Repeating.html
-(repeat-mode 1)
-
-;; Enable winner-mode, allowing to recover previous window layouts with C-c
-;; <left> and C-c <right>.
-(winner-mode)
-
 ;; Save clipboard into kill buffer if it has less than 2049 characters.
 (setopt save-interprogram-paste-before-kill 2049)
 
@@ -164,28 +156,27 @@
 ;; Current buffer tabs each 4 characters.
 (setq tab-width 4)
 
-;; Highlight the bracket matching the one next to the cursor.
-(show-paren-mode t)
-
-;; Auto-chmod +x if the buffer starts with a shebang.
-(add-hook 'afer-save-hook
-          #'executable-make-buffer-file-executable-if-script-p)
-
-
-
-(put 'upcase-region 'disabled nil)
-(put 'downcase-region 'disabled nil)
-
-;; Enable vertical fido-mode for minibuffer autocompletion.
-(fido-vertical-mode)
-
 ;; Add details to some of the completions.
 (setq completions-detailed t)
-;; Save last 5 open files history every 5 minutes.
-(setopt recentf-autosave-interval 300)
 
 ;; Select the completion buffer on the second TAB press.
 (setopt completion-auto-select 'second-tab)
+
+;; Default end of line at column 79.
+(setq-default fill-column 79)
+
+;; Enable additional movements while searching in Emacs 28.1 and later.
+(setopt isearch-allow-motion t)
+
+;; Switch the focus to help windows when they're opened.
+(setopt help-window-select t)
+
+;; Repeat popping mark position after C-u C-<SPC> by just pressing C-<SPC>.
+(setopt set-mark-command-repeat-pop t)
+
+;; Save last 5 open files history every 5 minutes.
+(setopt recentf-autosave-interval 300)
+
 ;; Don't show messages when saving the files history.
 (setopt recentf-show-messages nil)
 
@@ -196,17 +187,42 @@
 
 ;; Enable all the treesit-enabled modes.
 (setopt treesit-enabled-modes t)
+
+;; Enable repeat-mode.
+;; https://www.gnu.org/software/emacs/manual/html_node/emacs/Repeating.html
+(repeat-mode 1)
+
+;; Enable winner-mode, allowing to recover previous window layouts with C-c
+;; <left> and C-c <right>.
+(winner-mode)
+
+;; Highlight the bracket matching the one next to the cursor.
+(show-paren-mode t)
+
+;; Enable vertical fido-mode for minibuffer autocompletion.
+(fido-vertical-mode)
+
+;; which-key shows the available keybindings while typing a prefix.
+(which-key-mode)
+
 ;; Enable in-buffer completion.
 (global-completion-preview-mode)
 
-;; Default end of line at column 79.
-(setq-default fill-column 79)
 ;; Enable saving last opened files history.
 (recentf-mode 1)
 (setopt recentf-max-menu-items 50)
 (setopt recentf-show-messages nil)
 (keymap-global-set
  (my-key "r") #'recentf-open-files)
+
+;; Auto-chmod +x if the buffer starts with a shebang.
+(add-hook 'afer-save-hook
+          #'executable-make-buffer-file-executable-if-script-p)
+
+(put 'upcase-region 'disabled nil)
+(put 'downcase-region 'disabled nil)
+
+
 ;;; Additional keybindings.
 (keymap-global-set (my-key "q") #'unfill-paragraph)
 
@@ -220,15 +236,6 @@
 
 ;; Rebind M-z to zap-up-to-char, avoiding to delete the typed char.
 (substitute-key-definition #'zap-to-char #'zap-up-to-char (current-global-map))
-
-;; Enable additional movements while searching in Emacs 28.1 and later.
-(setopt isearch-allow-motion t)
-
-;; Switch the focus to help windows when they're opened.
-(setopt help-window-select t)
-
-;; Repeat popping mark position after C-u C-<SPC> by just pressing C-<SPC>.
-(setopt set-mark-command-repeat-pop t)
 
 
 ;;; Spell checking.
@@ -369,11 +376,6 @@ Call `my-base64-decode-string-into-buffer' to do the job."
     :repeat t
     "=" #'expreg-expand
     "-" #'expreg-contract))
-
-;; which-key shows the available keybindings while typing a prefix.
-(use-package which-key
-  :config
-  (which-key-mode))
 
 ;; Enable YASSnippet minor mode in adoc-mode.
 (use-package yasnippet
