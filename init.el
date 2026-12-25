@@ -85,6 +85,9 @@
 ;; Use the current buffer name as the frame tittle.
 (setq frame-title-format "%b")
 
+;; Hide all minor modes in the modeline.
+(setq mode-line-collapse-minor-modes '(not))
+
 ;; Adjust the width of the cursor to the character under it.  This helps to see
 ;; tabs.
 (setq x-stretch-cursor 1)
@@ -396,9 +399,6 @@ Call `my-base64-decode-string-into-buffer' to do the job."
 ;; Markdown mode.
 (use-package markdown-mode)
 
-;; Diminish.  Allow to use :diminish in use-package to hide minor modes.
-(use-package diminish)
-
 ;; Paredit.  Edit parenthesis like a pro in lisp modes.
 (use-package paredit
   :defer nil
@@ -413,8 +413,7 @@ Call `my-base64-decode-string-into-buffer' to do the job."
   (add-hook 'scheme-mode-hook #'enable-paredit-mode)
   (bind-key (my-key "(") #'paredit-wrap-sexp)
   (bind-key (my-key "[") #'paredit-wrap-square)
-  (bind-key (my-key "{") #'paredit-wrap-curly)
-  :diminish nil)
+  (bind-key (my-key "{") #'paredit-wrap-curly))
 
 ;; Macrostep.  Review elisp macros dynamically.
 (use-package macrostep
